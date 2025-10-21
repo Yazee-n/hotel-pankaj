@@ -1,0 +1,163 @@
+/* General Styles */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    background: #fff4f0;
+    color: #333;
+}
+
+h1, h2, h3 {
+    color: #c0392b;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+/* Dish Grid */
+#dishList, #customerMenu {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+}
+
+/* Dish Card */
+.dish-card, .customer-card {
+    background: #fff8f5;
+    padding: 15px 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.dish-card:hover, .customer-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+}
+
+.dish-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.dish-name {
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.dish-price {
+    font-size: 1rem;
+    color: #555;
+    margin-top: 5px;
+}
+
+.dish-category {
+    font-size: 0.9rem;
+    color: #c0392b;
+    margin-top: 3px;
+}
+
+/* Premium Restaurant Toggle */
+.premium-toggle {
+    position: relative;
+    display: inline-block;
+    width: 70px;
+    height: 34px;
+}
+
+.premium-toggle input {display:none;}
+
+.premium-slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(45deg, #f1c40f, #e74c3c);
+    border-radius: 34px;
+    transition: 0.4s;
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.6), 0 0 20px rgba(231, 76, 60, 0.4);
+}
+
+.premium-slider:before {
+    position: absolute;
+    content: "";
+    height: 26px; width: 26px;
+    left: 4px;
+    bottom: 4px;
+    background-color: #fff;
+    border-radius: 50%;
+    transition: 0.4s;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+
+.premium-toggle input:checked + .premium-slider {
+    background: linear-gradient(45deg, #27ae60, #2ecc71);
+    box-shadow: 0 0 12px rgba(39, 174, 96, 0.6), 0 0 22px rgba(46, 204, 113, 0.4);
+}
+
+.premium-toggle input:checked + .premium-slider:before {
+    transform: translateX(36px);
+}
+
+/* Buttons */
+button {
+    padding: 8px 18px;
+    background-color: #c0392b;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+button:hover {
+    background-color: #e74c3c;
+}
+
+/* Input Fields */
+input[type="text"], input[type="number"], input[type="password"], select {
+    padding: 10px;
+    margin: 5px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+}
+
+/* Category Filter Buttons */
+.category-btn {
+    padding: 8px 15px;
+    margin: 5px;
+    border-radius: 8px;
+    border: none;
+    background: #c0392b;
+    color: #fff;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.category-btn:hover {
+    background: #e74c3c;
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+    .dish-card, .customer-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    input[type="text"], input[type="number"], button, select {
+        width: 100%;
+        margin: 5px 0;
+    }
+
+    #dishList, #customerMenu {
+        grid-template-columns: 1fr;
+    }
+}

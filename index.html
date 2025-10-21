@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>HOTEL PANKAJ - Menu</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>HOTEL PANKAJ - Menu</h1>
+
+        <!-- Category Filter -->
+        <div style="text-align:center; margin-bottom:20px;">
+            <button class="category-btn" onclick="filterCategory('All')">All</button>
+            <button class="category-btn" onclick="filterCategory('Breakfast')">Breakfast</button>
+            <button class="category-btn" onclick="filterCategory('Lunch')">Lunch</button>
+            <button class="category-btn" onclick="filterCategory('Dinner')">Dinner</button>
+            <button class="category-btn" onclick="filterCategory('Drinks')">Drinks</button>
+        </div>
+
+        <div id="customerMenu"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

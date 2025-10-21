@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>HOTEL PANKAJ - Staff Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Login -->
+    <div class="container" id="loginContainer">
+        <h1>HOTEL PANKAJ - Staff Login</h1>
+        <input type="password" id="staffPassword" placeholder="Enter Password">
+        <button onclick="checkPassword()">Login</button>
+    </div>
+
+    <!-- Staff Panel -->
+    <div class="container" id="staffPanel" style="display:none;">
+        <h1>HOTEL PANKAJ - Staff Panel</h1>
+
+        <!-- Restaurant Status Toggle -->
+        <div style="text-align:center; margin:20px 0;">
+            <span style="font-weight:bold; margin-right:10px;">Restaurant Status:</span>
+            <label class="premium-toggle">
+                <input type="checkbox" id="restaurantStatus" onchange="toggleRestaurantStatus()">
+                <span class="premium-slider"></span>
+            </label>
+            <span id="statusText" style="margin-left:10px; font-weight:bold; color:#c0392b;">Closed</span>
+        </div>
+
+        <!-- Add Dish -->
+        <div style="text-align:center; margin:20px 0;">
+            <input type="text" id="dishName" placeholder="Dish Name">
+            <input type="number" id="dishPrice" placeholder="Price">
+            <select id="dishCategory">
+                <option value="Breakfast">Breakfast</option>
+                <option value="Lunch">Lunch</option>
+                <option value="Dinner">Dinner</option>
+                <option value="Drinks">Drinks</option>
+            </select>
+            <button onclick="addDish()">Add Dish</button>
+        </div>
+
+        <div id="dishList"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
